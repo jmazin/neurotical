@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Match vercel.json in dev: "/" goes to /mushrooms/, and a lesson folder without a
-// trailing slash ("/battery-1") redirects to "/battery-1/" so "./app.js" resolves inside it.
+// Match vercel.json in dev: redirect lesson folders to a trailing slash so
+// relative assets such as "./app.js" resolve inside them.
 function vercelRoutes() {
   return {
     name: "vercel-routes",
@@ -12,9 +12,7 @@ function vercelRoutes() {
         const search = query ? `?${query}` : "";
 
         let location;
-        if (pathname === "/") {
-          location = "/mushrooms/";
-        } else if (!pathname.endsWith("/") && !path.extname(pathname)) {
+        if (!pathname.endsWith("/") && !path.extname(pathname)) {
           const index = path.join(server.config.root, pathname, "index.html");
           if (fs.existsSync(index)) location = `${pathname}/`;
         }

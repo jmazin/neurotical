@@ -88,7 +88,7 @@ Jonathan holds a Bachelor of Engineering in Computer Engineering from McGill Uni
 
 ## Supporting materials
 
-- Existing public project: [Neurotical](https://neurotical.vercel.app/).
+- Existing public project: [Neurotical](https://neurotical.learningtwice.com/).
 - Teaching sample: [ADD LINK TO THE RECORDED SINGLE-NEURON LESSON]. A recording script is provided in [teaching-sample.md](./teaching-sample.md).
 - Instructor photo: [ADD A LINK TO A JPG OR PNG HEADSHOT].
 - Public source repository: [github.com/jmazin/neurotical](https://github.com/jmazin/neurotical).

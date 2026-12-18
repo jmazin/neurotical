@@ -9,7 +9,7 @@ It’s built entirely in the browser using **vanilla JavaScript**, no libraries 
 
 You can train models on simple 2D datasets and the MNIST digit dataset, and explore concepts like gradient descent, hidden layers, and backpropagation.
 
-**Live Demo**: https://neurotical.vercel.app
+**Live Demo**: https://neurotical.learningtwice.com
 
 **YouTube**: https://www.youtube.com/watch?v=ePokoTAbEcY
 

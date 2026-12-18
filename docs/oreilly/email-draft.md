@@ -15,7 +15,7 @@ I’m a software engineer and technical educator with more than 20 years of soft
 
 - Course proposal: [LINK TO COMPLETED PROPOSAL, OR ATTACH IT AND REPLACE THIS LINE WITH THE ATTACHMENT NAME]
 - Teaching sample: [LINK TO YOUR RECORDED LESSON]
-- Existing project demo: https://neurotical.vercel.app/
+- Existing project demo: https://neurotical.learningtwice.com/
 - Public teaching work: https://www.youtube.com/@learningtwice
 - Source code: https://github.com/jmazin/neurotical
 

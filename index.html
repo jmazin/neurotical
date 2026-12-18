@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore how neural networks learn with interactive mushroom and digit classifiers." />
+    <title>Neurotical — Neural networks you can see</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="./images/circles.png" />
+    <link rel="stylesheet" href="./home.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">Neurotical</a>
+      <nav aria-label="Main navigation">
+        <a href="#experiments">Experiments</a>
+        <a href="https://github.com/jmazin/neurotical">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="intro">Learn by experimenting</p>
+          <h1 id="hero-title">Neural networks<br />you can see.</h1>
+          <p class="hero-description">Change a number, watch a prediction move, and build an intuition for how neural networks learn.</p>
+          <a class="button" href="./mushrooms/">Explore AI Mycologist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="plot-label">A network learns from examples</div>
+          <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 32V229H455" stroke="#b9b0a1" stroke-width="1.5"/>
+            <path d="M31 72H455M31 125H455M31 178H455" stroke="#e8e1d5" stroke-width="1"/>
+            <path d="M32 217C93 217 133 214 166 203C201 191 217 168 234 127C250 88 268 62 304 49C337 38 386 36 454 36" stroke="#2a78d6" stroke-width="4" stroke-linecap="round"/>
+            <path d="M235 127V229" stroke="#b07a35" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <circle cx="75" cy="209" r="6" fill="#e34948"/><circle cx="112" cy="202" r="6" fill="#e34948"/><circle cx="157" cy="196" r="6" fill="#e34948"/><circle cx="188" cy="180" r="6" fill="#e34948"/>
+            <circle cx="281" cy="68" r="6" fill="#2a78d6"/><circle cx="321" cy="55" r="6" fill="#2a78d6"/><circle cx="365" cy="47" r="6" fill="#2a78d6"/><circle cx="409" cy="43" r="6" fill="#2a78d6"/>
+            <circle cx="235" cy="127" r="8" fill="#fff" stroke="#b07a35" stroke-width="3"/>
+          </svg>
+          <div class="plot-key"><span><i class="dot dot-red"></i> one outcome</span><span><i class="dot dot-blue"></i> another outcome</span></div>
+        </div>
+      </section>
+
+      <section class="section experiments" id="experiments" aria-labelledby="experiments-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">Explore on your own</p><h2 id="experiments-title">Choose an experiment.</h2></div>
+          <p>Try different datasets, adjust the network, and see what it learns.</p>
+        </div>
+        <div class="experiment-grid">
+          <a class="experiment mushroom" href="./mushrooms/">
+            <img src="./images/mushroom.png" alt="" />
+            <div><h3>AI Mycologist</h3><p>Train a classifier on mushroom-inspired data.</p><span>Explore the classifier ↗</span></div>
+          </a>
+          <a class="experiment digit" href="./mnist/">
+            <img src="./images/mnist.png" alt="" />
+            <div><h3>Digit classifier</h3><p>See a neural network recognize handwritten digits.</p><span>Explore digits ↗</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer><span>Neurotical</span><p>Built for learning, in your browser.</p><a href="https://www.youtube.com/watch?v=ePokoTAbEcY">Watch on YouTube</a></footer>
+  </body>
+</html>
