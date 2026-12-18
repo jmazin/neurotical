@@ -11,7 +11,7 @@ You can train models on simple 2D datasets and the MNIST digit dataset, and expl
 
 **Live Demo**: https://neurotical.learningtwice.com
 
-**YouTube**: https://www.youtube.com/watch?v=ePokoTAbEcY
+**YouTube**: https://www.youtube.com/watch?v=hOQSG-gyMuQ
 
 ## Features
 

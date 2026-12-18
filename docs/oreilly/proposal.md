@@ -104,4 +104,4 @@ Jonathan holds a Bachelor of Engineering in Computer Engineering from McGill Uni
 - Use set-1 for the controlled introduction to squared error. Set-2 can become an optional discussion of class balance and the objective being optimized; do not promise that raw-sum least squares must classify every point correctly.
 - Introduce finite differences as a transparent learning tool. Briefly explain that larger networks generally use backpropagation to compute gradients efficiently.
 - Keep MNIST as an optional visual next step rather than adding an image-model training exercise to the two-hour scope.
-- Review the video already linked in the project README, `https://www.youtube.com/watch?v=ePokoTAbEcY`, before deciding whether it is an appropriate supporting sample. Its contents were not reviewed for this draft.
+- Review the video already linked in the project README, `https://www.youtube.com/watch?v=hOQSG-gyMuQ`, before deciding whether it is an appropriate supporting sample. Its contents were not reviewed for this draft.
