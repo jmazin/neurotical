@@ -59,11 +59,9 @@ function draw(network, data, position, showNetwork = true) {
   drawErrors(network, data);
   drawCurve(network);
 
-  // Each example sits on the threshold, and its output sits on the line above or below it.
+  // Each example's output, colored by what actually happened.
   data.forEach(({ input, target }) => {
-    const { color } = RESULTS[target[0]];
-    drawDot(input[0], THRESHOLD, color);
-    drawDot(input[0], computeOutput(input, network), color);
+    drawDot(input[0], computeOutput(input, network), RESULTS[target[0]].color);
   });
 
   if (position.lock) drawDot(position.coords[0], computeOutput(position.coords, network), "#1f1d1a");

@@ -323,6 +323,12 @@
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
   }
+
+  /* Keep the line's height while there's no prediction, so the tile doesn't jump on hover. */
+  .prediction__label:empty::before,
+  .prediction__value:empty::before {
+    content: "\200b";
+  }
 }
 
 /* Neuron diagram and its equation */

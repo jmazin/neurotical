@@ -72,11 +72,9 @@ export function draw(neuron, data, { probe = null, showNetwork = true, showOutpu
 
   drawOutput(neuron);
 
-  // Each example sits on the threshold, and its output sits on the line above or below it.
+  // Each example's output, colored by what actually happened.
   data.forEach(({ input, target }) => {
-    const { color } = RESULTS[target];
-    drawDot(toX(input), toY(THRESHOLD), color);
-    drawDot(toX(input), toY(computeOutput(neuron, input)), color);
+    drawDot(toX(input), toY(computeOutput(neuron, input)), RESULTS[target].color);
   });
 
   if (probe !== null) drawDot(toX(probe), toY(computeOutput(neuron, probe)), "#1f1d1a");
