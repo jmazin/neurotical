@@ -28,4 +28,5 @@ function vercelRoutes() {
 
 export default {
   plugins: [vercelRoutes()],
+  server: { port: 8000 },
 };

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The perfect toast · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 8 of 8</span>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>The perfect toast</h1>
+
+        <p>
+          A new question. A toaster dial runs from 0% to 100%. Too low and the bread comes out raw. Too high and it
+          burns. Only the middle makes perfect toast. Here are 12 slices:
+        </p>
+
+        <div class="days">
+          <table id="settings"></table>
+        </div>
+
+        <p>
+          The neuron from lessons 2 to 7 can’t learn this. Its sigmoid only rises or only falls, so it can say
+          “more is better” or “less is better”, but never “just right”.
+        </p>
+
+        <h2 class="section-title">A hidden layer</h2>
+
+        <p>
+          So the network gets more neurons. The setting goes into two neurons at once, called the
+          <strong>hidden layer</strong>, because you only see them through the output. Each is just like the neuron
+          from lesson 7, with its own weight and bias, so each draws its own S curve, the sigmoid from lesson 5, with its own cutoff.
+        </p>
+
+        <p>
+          Then an <strong>output neuron</strong> takes both of their outputs. It gives each one a weight, adds a bias,
+          and passes the sum through a sigmoid, the same as before.
+        </p>
+
+        <h2 class="section-title">What each hidden neuron does</h2>
+
+        <p>
+          Each hidden neuron learns one edge of the perfect range.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Hidden 1</strong> learns where raw ends. Its S curve switches on at about 46%, so it outputs about
+            0 for raw toast and about 1 for anything past raw.
+          </li>
+          <li>
+            <strong>Hidden 2</strong> learns where burnt begins. It switches on at about 80%, so it outputs about 1
+            only for burnt toast.
+          </li>
+        </ul>
+
+        <h2 class="section-title">How they come together</h2>
+
+        <p>
+          The output neuron gives hidden 1 a big positive weight, hidden 2 a big negative weight, and itself a negative
+          bias. With weights of 20 and −20 and a bias of −10, for example (hidden outputs rounded to 0 or 1):
+        </p>
+
+        <div class="days">
+          <table>
+            <tr>
+              <td></td>
+              <th scope="col">Hidden 1</th>
+              <th scope="col">Hidden 2</th>
+              <th scope="col">Output’s sum</th>
+              <th scope="col">Output</th>
+            </tr>
+            <tr>
+              <th scope="row">Raw, 20%</th>
+              <td>0</td>
+              <td>0</td>
+              <td>0 − 0 − 10 = −10</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">Perfect, 60%</th>
+              <td>1</td>
+              <td>0</td>
+              <td>20 − 0 − 10 = 10</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">Burnt, 90%</th>
+              <td>1</td>
+              <td>1</td>
+              <td>20 − 20 − 10 = −10</td>
+              <td>0</td>
+            </tr>
+          </table>
+        </div>
+
+        <p>
+          Raw toast switches on neither hidden neuron, so the negative bias keeps the output near 0. Perfect toast
+          switches on hidden 1, which outweighs the bias. Burnt toast switches on hidden 2 as well, and its negative
+          weight cancels hidden 1. Two cutoffs, one rising and one cancelling it, make a bump.
+        </p>
+
+        <h2 class="section-title">Learning seven numbers</h2>
+
+        <p>
+          That makes 7 numbers: a weight and a bias for each hidden neuron, and two weights and a bias for the output.
+          Learning works exactly as before: nudge each number, see how the squared error changes, and step downhill.
+        </p>
+
+        <p>
+          The one new thing is the start. The numbers start random, because if both hidden neurons started the same,
+          they would learn the same thing and stay twins forever.
+        </p>
+
+        <p>
+          Press Learn. The dashed curves are the two hidden neurons.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <div class="toolbar__readouts">
+              <p id="accuracy" class="score" aria-live="polite"></p>
+              <p class="readout">Cost <span id="cost"></span></p>
+              <p class="readout">Steps <span id="steps"></span></p>
+            </div>
+            <label class="field">
+              Learn rate
+              <input type="number" id="learn-rate" min="0" step="0.5" />
+            </label>
+            <div class="buttons">
+              <button id="learn" type="button" class="button--primary">Learn</button>
+              <button id="step" type="button">Step</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>The network’s output for each setting</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: #eda100"></span>perfect</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>raw or burnt</span>
+                    <span><span class="dash"></span>error</span>
+                    <span><span class="dash dash--long" style="--color: #7a5cc7"></span>hidden 1</span>
+                    <span><span class="dash dash--long" style="--color: #1f9e89"></span>hidden 2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the network</h2>
+                <svg id="diagram" class="neuron neuron--network" viewBox="0 0 640 300" font-size="13" text-anchor="middle"></svg>
+                <p id="diagram-caption" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="setting" class="prediction__point">setting: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a setting. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <div id="sliders"></div>
+                <p class="hint">Reset starts from new random numbers.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="after">
+          Watch the dashed curves. They start in random places, then move to the two edges, about 46% and about 80%.
+          Nobody told the network where raw ends or burnt begins. It found both from the 12 slices.
+        </p>
+
+        <p>
+          Press Reset and learn again. The network may not split the work the same way. The two hidden neurons can
+          swap jobs, and a hidden curve can come out flipped, falling instead of rising, with the output’s weight
+          flipped to match. The bump comes out the same.
+        </p>
+
+        <p>
+          Now and then, about 1 start in 25, learning gets stuck at 8 of 12. The network gives up on the perfect
+          slices and calls everything “not perfect”, since that is still right for 8 of them. Press Reset to try a new
+          start.
+        </p>
+
+        <p>
+          That’s a neural network: neurons like the one from lessons 2 to 7, wired in layers and learning together.
+          The mushroom and digit demos on the <a href="../../">home page</a> use the same pieces, just more of them.
+        </p>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../7/">Previous: Squared error</a>
+          <a href="../../">All lessons</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

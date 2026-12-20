@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bias · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 2 of 8</span>
+        <a href="../3/">Next: Loss</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Bias</h1>
+
+        <h2 class="section-title">Where the idea came from</h2>
+
+        <p>
+          In the late 1800s, Santiago Ramón y Cajal stained thin slices of brain and studied them under a microscope.
+          He argued that the brain is made of separate cells, <strong>neurons</strong>, rather than one continuous web,
+          and that a signal travels one way through each cell: in through its branches, out along one long fiber. He
+          shared the 1906 Nobel Prize in medicine for this work.
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 520 150" role="img" aria-label="A neuron: branching dendrites lead into a cell body, and one long axon carries the signal out to its terminals.">
+            <defs>
+              <marker id="figure-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6b6b" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round">
+              <path d="M120 75 L75 45 L48 30 M75 45 L66 18" />
+              <path d="M120 75 L64 70 L30 76 M64 70 L42 54" />
+              <path d="M120 75 L78 106 L56 118 M78 106 L76 126" />
+              <path d="M136 75 H420" />
+              <path d="M420 75 L450 52 M420 75 L456 75 M420 75 L450 98" />
+            </g>
+            <circle cx="120" cy="75" r="16" fill="#f2f2f2" stroke="#444" stroke-width="1.5" />
+            <g fill="#444">
+              <circle cx="450" cy="52" r="3" />
+              <circle cx="456" cy="75" r="3" />
+              <circle cx="450" cy="98" r="3" />
+            </g>
+            <line x1="220" y1="95" x2="340" y2="95" stroke="#6b6b6b" marker-end="url(#figure-arrow)" />
+            <g font-size="13" fill="#6b6b6b" text-anchor="middle">
+              <text x="40" y="146">dendrites (in)</text>
+              <text x="150" y="44">cell body</text>
+              <text x="280" y="64">axon (out)</text>
+              <text x="280" y="114">signal</text>
+              <text x="470" y="128">terminals</text>
+            </g>
+          </svg>
+          <figcaption>A neuron, simplified. Signals come in through the dendrites and leave along the axon.</figcaption>
+        </figure>
+
+        <p>
+          In 1943, Warren McCulloch, a neuroscientist, and Walter Pitts, a young logician, imagined something much
+          simpler: an <strong>artificial neuron</strong>. It does just one thing: it adds up the signals coming in, and if the total is big enough, it
+          fires. Otherwise it stays quiet.
+        </p>
+
+        <p>
+          Even something that simple can make decisions. A cell that needs two incoming signals to fire only fires
+          when both are on, like “and”. A cell that needs just one fires when either is on, like “or”. McCulloch and
+          Pitts showed that wiring enough of these cells together can, in principle, follow any rule built from
+          yes-or-no steps like these.
+        </p>
+
+        <p>
+          They weren’t building anything. It was an idea about how a brain might make decisions, and it became the starting
+          point for artificial neurons.
+        </p>
+
+        <h2 class="section-title">What an artificial neuron does</h2>
+
+        <p>
+          An artificial neuron adds up its inputs, adds a <strong>bias</strong>, and passes the sum through an
+          <strong>activation</strong>. The simplest activation is a step: 1 if the sum is 0 or more, otherwise 0.
+          That is the cutoff from lesson 1, placed at 0. The bias sets how much input it takes to fire.
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 520 200" font-size="13" text-anchor="middle" role="img" aria-label="Three inputs, 1, 1 and 0, are added together with a bias of −1.5. The sum, 0.5, goes through a step activation, which outputs 1.">
+            <defs>
+              <marker id="general-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+              </marker>
+            </defs>
+            <g fill="#6b6b6b">
+              <text x="34" y="18">inputs</text>
+              <text x="262" y="52">sum</text>
+              <text x="372" y="66">step</text>
+              <text x="482" y="66">output</text>
+            </g>
+
+            <g stroke="#444" fill="none">
+              <line x1="54" y1="45" x2="230" y2="92" marker-end="url(#general-arrow)" />
+              <line x1="54" y1="100" x2="226" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="54" y1="155" x2="230" y2="108" marker-end="url(#general-arrow)" />
+              <line x1="296" y1="100" x2="335" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="409" y1="100" x2="452" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="262" y1="152" x2="262" y2="136" stroke="#9a9a9a" marker-end="url(#general-arrow)" />
+            </g>
+
+            <g fill="white" stroke="#444">
+              <rect x="14" y="28" width="40" height="34" rx="3" />
+              <rect x="14" y="83" width="40" height="34" rx="3" />
+              <rect x="14" y="138" width="40" height="34" rx="3" />
+              <circle cx="262" cy="100" r="34" stroke-width="1.5" />
+              <rect x="337" y="78" width="72" height="44" rx="3" />
+              <rect x="454" y="78" width="56" height="44" rx="3" />
+              <rect x="217" y="152" width="90" height="30" rx="3" stroke="#9a9a9a" />
+            </g>
+            <path d="M350 112 H370 V88 H396" fill="none" stroke="#222" stroke-width="2" />
+
+            <g font-weight="600">
+              <text x="34" y="50">1</text>
+              <text x="34" y="105">1</text>
+              <text x="34" y="160">0</text>
+              <text x="262" y="105">0.5</text>
+              <text x="482" y="105">1</text>
+            </g>
+            <text x="262" y="172">bias −1.5</text>
+          </svg>
+          <figcaption>
+            1 + 1 + 0 − 1.5 = 0.5. The sum is 0 or more, so the step outputs 1. With a bias of −1.5, this neuron fires
+            only when at least two inputs are on.
+          </figcaption>
+        </figure>
+
+        <h2 class="section-title">Our neuron</h2>
+
+        <p>
+          Ours has one input, the battery level (as 0 to 1). An output of 1 means “made it”. The bias moves where the step happens: with a bias of −0.60, the
+          sum reaches 0 at 60% battery, so it makes the same guess as a cutoff at 60%.
+        </p>
+
+        <p>
+          Right now the bias is 0, so the neuron thinks every phone makes it. Drag the bias until all 8 days are
+          right.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <p id="accuracy" class="score" aria-live="polite"></p>
+            <button id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>What the neuron predicts</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the neuron</h2>
+                <svg class="neuron" viewBox="0 0 500 160" font-size="13" text-anchor="middle">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+                    </marker>
+                  </defs>
+
+                  <!-- Input -->
+                  <text x="40" y="26" fill="#6b6b6b">input</text>
+                  <rect x="5" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-input" x="40" y="62" font-weight="600"></text>
+                  <text id="neuron-percent" x="40" y="98" fill="#6b6b6b"></text>
+                  <line x1="75" y1="57" x2="150" y2="57" stroke="#444" marker-end="url(#arrow)" />
+
+                  <!-- The neuron adds the input and the bias -->
+                  <circle cx="190" cy="57" r="38" fill="white" stroke="#444" stroke-width="1.5" />
+                  <text x="190" y="48" fill="#6b6b6b">sum</text>
+                  <text id="neuron-sum" x="190" y="70" font-weight="600"></text>
+
+                  <!-- Bias -->
+                  <rect x="140" y="122" width="100" height="32" rx="3" fill="white" stroke="#9a9a9a" />
+                  <text id="neuron-bias" x="190" y="143"></text>
+                  <line x1="190" y1="122" x2="190" y2="97" stroke="#9a9a9a" marker-end="url(#arrow)" />
+
+                  <!-- Step activation: 1 if the sum is 0 or more -->
+                  <line x1="228" y1="57" x2="283" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="320" y="26" fill="#6b6b6b">step</text>
+                  <rect x="285" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <path d="M297 69 H316 V45 H343" fill="none" stroke="#222" stroke-width="2" />
+
+                  <!-- Output -->
+                  <line x1="355" y1="57" x2="408" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="452" y="26" fill="#6b6b6b">output</text>
+                  <rect x="410" y="35" width="85" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-output" x="452" y="62" font-weight="600"></text>
+                  <text id="neuron-prediction" x="452" y="98" font-weight="600"></text>
+                </svg>
+                <p id="neuron-equation" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="battery" class="prediction__point">battery: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a battery level. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <h2><label for="bias">Bias</label></h2>
+                <div class="slider">
+                  <input type="range" id="bias" min="-1" max="1" step="0.01" />
+                  <output id="bias-value" for="bias"></output>
+                </div>
+                <p id="cutoff" class="hint"></p>
+              </div>
+            </div>
+          </div>
+
+          <p class="caption">
+            Each dot is a day from lesson 1, colored by whether the phone lasted until bedtime. The shading shows
+            what the neuron predicts at every battery level.
+          </p>
+        </section>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../1/">Previous: Cutoff</a>
+          <a href="../3/">Next: Loss</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

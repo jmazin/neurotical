@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loss · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 3 of 8</span>
+        <a href="../4/">Next: Learn</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Loss</h1>
+
+        <p>
+          In lesson 2 you found a good bias by watching how many days were right. But the count is a poor guide.
+          Nudge the bias a little and the count usually stays the same. It only changes when the cutoff crosses a
+          day, so it can’t tell you which way to move. The next lesson needs that, so the neuron can learn.
+        </p>
+
+        <h2 class="section-title">How wrong is each day?</h2>
+
+        <p>
+          So instead of asking whether each day is wrong, ask how wrong. Look at the sum, before the step. A day on the
+          right side of 0 has a <strong>loss</strong> of 0. A day on the wrong side has a loss equal to how far past 0
+          its sum is. The <strong>cost</strong> is the average loss over all 8 days. Lower is better.
+        </p>
+
+        <h2 class="section-title">Reading the plot</h2>
+
+        <p>
+          The black line is the neuron’s sum at every battery level. The bias raises and lowers the line, and where the
+          line crosses 0 is the cutoff. Changing the slope takes a weight, in lesson 6.
+        </p>
+
+        <p>
+          A day on the wrong side of 0 gets a dotted line back to it. The length of that line is its loss.
+        </p>
+
+        <p>
+          Right now the bias is 0, so the neuron thinks every phone makes it, and every day that died adds to the
+          cost. Drag the bias and watch the cost fall as those days get closer to 0.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <div class="toolbar__readouts">
+              <p id="accuracy" class="score" aria-live="polite"></p>
+              <p class="readout">Cost <span id="cost"></span></p>
+            </div>
+            <button id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>The neuron’s sum for each day</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                    <span><span class="dash"></span>loss</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the neuron</h2>
+                <svg class="neuron" viewBox="0 0 500 160" font-size="13" text-anchor="middle">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+                    </marker>
+                  </defs>
+
+                  <!-- Input -->
+                  <text x="40" y="26" fill="#6b6b6b">input</text>
+                  <rect x="5" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-input" x="40" y="62" font-weight="600"></text>
+                  <text id="neuron-percent" x="40" y="98" fill="#6b6b6b"></text>
+                  <line x1="75" y1="57" x2="150" y2="57" stroke="#444" marker-end="url(#arrow)" />
+
+                  <!-- The neuron adds the input and the bias -->
+                  <circle cx="190" cy="57" r="38" fill="white" stroke="#444" stroke-width="1.5" />
+                  <text x="190" y="48" fill="#6b6b6b">sum</text>
+                  <text id="neuron-sum" x="190" y="70" font-weight="600"></text>
+
+                  <!-- Bias -->
+                  <rect x="140" y="122" width="100" height="32" rx="3" fill="white" stroke="#9a9a9a" />
+                  <text id="neuron-bias" x="190" y="143"></text>
+                  <line x1="190" y1="122" x2="190" y2="97" stroke="#9a9a9a" marker-end="url(#arrow)" />
+
+                  <!-- Step activation: 1 if the sum is 0 or more -->
+                  <line x1="228" y1="57" x2="283" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="320" y="26" fill="#6b6b6b">step</text>
+                  <rect x="285" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <path d="M297 69 H316 V45 H343" fill="none" stroke="#222" stroke-width="2" />
+
+                  <!-- Output -->
+                  <line x1="355" y1="57" x2="408" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="452" y="26" fill="#6b6b6b">output</text>
+                  <rect x="410" y="35" width="85" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-output" x="452" y="62" font-weight="600"></text>
+                  <text id="neuron-prediction" x="452" y="98" font-weight="600"></text>
+                </svg>
+                <p id="neuron-equation" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="battery" class="prediction__point">battery: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a battery level. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <h2><label for="bias">Bias</label></h2>
+                <div class="slider">
+                  <input type="range" id="bias" min="-1.5" max="1" step="0.01" />
+                  <output id="bias-value" for="bias"></output>
+                </div>
+                <p id="cutoff" class="hint"></p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <p class="after">
+          A bias from −0.56 to −0.70 gets every day right, and there the cost is 0: no day is on the wrong side.
+          Unlike the count, the cost shows which way to move: it goes down as the wrong days get closer to 0. That is
+          what lets the neuron learn in the next lesson.
+        </p>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../2/">Previous: Bias</a>
+          <a href="../4/">Next: Learn</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

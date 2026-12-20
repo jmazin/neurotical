@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Squared error · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 7 of 8</span>
+        <a href="../8/">Next: The perfect toast</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Squared error</h1>
+
+        <p>
+          Lesson 6 ended with learning stuck: from a weight of −3, the neuron never recovered. This lesson shows why,
+          and a small change to the cost that fixes it.
+        </p>
+
+        <h2 class="section-title">Why it got stuck</h2>
+
+        <p>
+          With a weight of −3, the neuron says “made it” less as the battery goes up. The died days come out close to
+          their target of 0, so they are right. The made-it days are wrong.
+        </p>
+
+        <p>
+          Every day pulls on the weight and bias, right or wrong. With lesson 6’s cost, how hard a day pulls doesn’t
+          depend on how wrong it is. Here the right days pulled harder than the wrong ones, so they dragged every
+          output down toward 0. There the curve is flat, and nothing pulls at all.
+        </p>
+
+        <h2 class="section-title">Squaring the error</h2>
+
+        <p>
+          Call a day’s distance from its target its <strong>error</strong>. In lesson 6 the error was the loss. Now the
+          loss is the error squared, the error times itself:
+        </p>
+
+        <div class="days">
+          <table>
+            <tr><th scope="row">Error</th><td>0.1</td><td>0.3</td><td>0.5</td><td>0.7</td><td>0.9</td></tr>
+            <tr><th scope="row">Loss</th><td>0.01</td><td>0.09</td><td>0.25</td><td>0.49</td><td>0.81</td></tr>
+          </table>
+        </div>
+
+        <p>
+          A small error becomes tiny, while a big one stays big. So now a day pulls harder the more wrong it is: days
+          that are nearly right barely pull, and the wrong days get their way. This cost is called
+          <strong>squared error</strong>.
+        </p>
+
+        <p>
+          The neuron starts at a weight of −3, where lesson 6 got stuck. Press Learn.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <div class="toolbar__readouts">
+              <p id="accuracy" class="score" aria-live="polite"></p>
+              <p class="readout">Cost <span id="cost"></span></p>
+            </div>
+            <label class="field">
+              Learn rate
+              <input type="number" id="learn-rate" min="0" step="0.5" />
+            </label>
+            <div class="buttons">
+              <button id="learn" type="button" class="button--primary">Learn</button>
+              <button id="step" type="button">Step</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>The neuron’s output for each day</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                    <span><span class="dash"></span>error</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the neuron</h2>
+                <svg class="neuron" viewBox="0 0 500 160" font-size="13" text-anchor="middle">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+                    </marker>
+                  </defs>
+
+                  <!-- Input, times the weight -->
+                  <text x="40" y="26" fill="#6b6b6b">input</text>
+                  <rect x="5" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-input" x="40" y="62" font-weight="600"></text>
+                  <text id="neuron-percent" x="40" y="98" fill="#6b6b6b"></text>
+                  <line x1="75" y1="57" x2="150" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text id="neuron-weight" x="112" y="49" font-weight="600"></text>
+
+                  <!-- The neuron adds the input and the bias -->
+                  <circle cx="190" cy="57" r="38" fill="white" stroke="#444" stroke-width="1.5" />
+                  <text x="190" y="48" fill="#6b6b6b">sum</text>
+                  <text id="neuron-sum" x="190" y="70" font-weight="600"></text>
+
+                  <!-- Bias -->
+                  <rect x="140" y="122" width="100" height="32" rx="3" fill="white" stroke="#9a9a9a" />
+                  <text id="neuron-bias" x="190" y="143"></text>
+                  <line x1="190" y1="122" x2="190" y2="97" stroke="#9a9a9a" marker-end="url(#arrow)" />
+
+                  <!-- Sigmoid activation: squashes the sum to between 0 and 1 -->
+                  <line x1="228" y1="57" x2="283" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="320" y="26" fill="#6b6b6b">sigmoid</text>
+                  <rect x="285" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <path d="M297 69 C 316 69, 324 45, 343 45" fill="none" stroke="#222" stroke-width="2" />
+
+                  <!-- Output -->
+                  <line x1="355" y1="57" x2="408" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="452" y="26" fill="#6b6b6b">output</text>
+                  <rect x="410" y="35" width="85" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-output" x="452" y="62" font-weight="600"></text>
+                  <text id="neuron-prediction" x="452" y="98" font-weight="600"></text>
+                </svg>
+                <p id="neuron-equation" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="battery" class="prediction__point">battery: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a battery level. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <h2><label for="weight">Weight</label></h2>
+                <div class="slider">
+                  <input type="range" id="weight" min="-5" max="40" step="0.01" />
+                  <output id="weight-value" for="weight"></output>
+                </div>
+
+                <h2 class="slider-title"><label for="bias">Bias</label></h2>
+                <div class="slider">
+                  <input type="range" id="bias" min="-25" max="5" step="0.01" />
+                  <output id="bias-value" for="bias"></output>
+                </div>
+                <p id="cutoff" class="hint"></p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <p class="after">
+          This time the weight climbs above 0 within about 6 steps, and every day is right after about 13. After 100
+          steps the outputs run from 0.01 to 0.97. The cost can’t be compared with lesson 6’s, because squaring shrinks
+          every error smaller than 1.
+        </p>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../6/">Previous: Weight</a>
+          <a href="../8/">Next: The perfect toast</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weight · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 6 of 8</span>
+        <a href="../7/">Next: Squared error</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Weight</h1>
+
+        <p>
+          In lesson 5, the sigmoid’s outputs stayed close to 0.5: the bias could slide the curve sideways, but nothing
+          could make it steeper. So far the neuron has had one number to tune. Now it gets a second one.
+        </p>
+
+        <h2 class="section-title">Where weights came from</h2>
+
+        <p>
+          In 1958, Frank Rosenblatt built on McCulloch and Pitts’ idea with the <strong>perceptron</strong>. He gave
+          each input its own weight, so some inputs count more than others, and a way to learn those weights from
+          examples.
+        </p>
+
+        <h2 class="section-title">A neuron with weights</h2>
+
+        <p>
+          Here is the neuron from lesson 2 again, with lesson 5’s sigmoid and a <strong>weight</strong> on each input. Each input is
+          multiplied by its weight before everything is added up. A big weight makes an input count a lot, a small one
+          makes it count a little, and a negative weight makes it count against firing.
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 520 200" font-size="13" text-anchor="middle" role="img" aria-label="Three inputs, 1, 0.5 and 0, are multiplied by weights 0.8, −0.4 and 0.6 and added with a bias of −0.3. The sum, 0.3, goes through a sigmoid, which outputs 0.57.">
+            <defs>
+              <marker id="general-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+              </marker>
+            </defs>
+            <g fill="#6b6b6b">
+              <text x="34" y="18">inputs</text>
+              <text x="140" y="18">weights</text>
+              <text x="262" y="52">sum</text>
+              <text x="372" y="66">sigmoid</text>
+              <text x="482" y="66">output</text>
+            </g>
+
+            <g stroke="#444" fill="none">
+              <line x1="54" y1="45" x2="230" y2="92" marker-end="url(#general-arrow)" />
+              <line x1="54" y1="100" x2="226" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="54" y1="155" x2="230" y2="108" marker-end="url(#general-arrow)" />
+              <line x1="296" y1="100" x2="335" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="409" y1="100" x2="452" y2="100" marker-end="url(#general-arrow)" />
+              <line x1="262" y1="152" x2="262" y2="136" stroke="#9a9a9a" marker-end="url(#general-arrow)" />
+            </g>
+
+            <g fill="white" stroke="#444">
+              <rect x="14" y="28" width="40" height="34" rx="3" />
+              <rect x="14" y="83" width="40" height="34" rx="3" />
+              <rect x="14" y="138" width="40" height="34" rx="3" />
+              <circle cx="262" cy="100" r="34" stroke-width="1.5" />
+              <rect x="337" y="78" width="72" height="44" rx="3" />
+              <rect x="454" y="78" width="56" height="44" rx="3" />
+              <rect x="217" y="152" width="90" height="30" rx="3" stroke="#9a9a9a" />
+            </g>
+            <path d="M350 112 C 370 112, 376 88, 396 88" fill="none" stroke="#222" stroke-width="2" />
+
+            <g font-weight="600">
+              <text x="34" y="50">1</text>
+              <text x="34" y="105">0.5</text>
+              <text x="34" y="160">0</text>
+              <text x="262" y="105">0.3</text>
+              <text x="482" y="105">0.57</text>
+            </g>
+            <g paint-order="stroke" stroke="white" stroke-width="4">
+              <text x="140" y="62">× 0.8</text>
+              <text x="140" y="94">× −0.4</text>
+              <text x="140" y="146">× 0.6</text>
+            </g>
+            <text x="262" y="172">bias −0.3</text>
+          </svg>
+          <figcaption>
+            1 × 0.8 + 0.5 × (−0.4) + 0 × 0.6 − 0.3 = 0.3, and the sigmoid turns 0.3 into 0.57. The second input
+            counts against firing, and the third doesn’t count at all, because it is 0.
+          </figcaption>
+        </figure>
+
+        <h2 class="section-title">Our neuron</h2>
+
+        <p>
+          Ours still has one input, the battery level, now times a weight: the sum is battery × weight + bias, and the
+          output is the sigmoid of that. The weight sets how steep the curve is. A bigger weight makes the sum change
+          faster as the battery changes, so the output swings from near 0 to near 1 over a shorter stretch. A negative
+          weight flips the curve, so less battery looks better. The bias still slides it sideways.
+        </p>
+
+        <p>
+          Press Learn. Learning now moves the weight and the bias at once. Press Stop when you
+          have seen enough: the weight can always grow a little more, so learning slows down but takes a long time to
+          stop.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <div class="toolbar__readouts">
+              <p id="accuracy" class="score" aria-live="polite"></p>
+              <p class="readout">Cost <span id="cost"></span></p>
+            </div>
+            <label class="field">
+              Learn rate
+              <input type="number" id="learn-rate" min="0" step="0.5" />
+            </label>
+            <div class="buttons">
+              <button id="learn" type="button" class="button--primary">Learn</button>
+              <button id="step" type="button">Step</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>The neuron’s output for each day</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                    <span><span class="dash"></span>loss</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the neuron</h2>
+                <svg class="neuron" viewBox="0 0 500 160" font-size="13" text-anchor="middle">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+                    </marker>
+                  </defs>
+
+                  <!-- Input, times the weight -->
+                  <text x="40" y="26" fill="#6b6b6b">input</text>
+                  <rect x="5" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-input" x="40" y="62" font-weight="600"></text>
+                  <text id="neuron-percent" x="40" y="98" fill="#6b6b6b"></text>
+                  <line x1="75" y1="57" x2="150" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text id="neuron-weight" x="112" y="49" font-weight="600"></text>
+
+                  <!-- The neuron adds the input and the bias -->
+                  <circle cx="190" cy="57" r="38" fill="white" stroke="#444" stroke-width="1.5" />
+                  <text x="190" y="48" fill="#6b6b6b">sum</text>
+                  <text id="neuron-sum" x="190" y="70" font-weight="600"></text>
+
+                  <!-- Bias -->
+                  <rect x="140" y="122" width="100" height="32" rx="3" fill="white" stroke="#9a9a9a" />
+                  <text id="neuron-bias" x="190" y="143"></text>
+                  <line x1="190" y1="122" x2="190" y2="97" stroke="#9a9a9a" marker-end="url(#arrow)" />
+
+                  <!-- Sigmoid activation: squashes the sum to between 0 and 1 -->
+                  <line x1="228" y1="57" x2="283" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="320" y="26" fill="#6b6b6b">sigmoid</text>
+                  <rect x="285" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <path d="M297 69 C 316 69, 324 45, 343 45" fill="none" stroke="#222" stroke-width="2" />
+
+                  <!-- Output -->
+                  <line x1="355" y1="57" x2="408" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="452" y="26" fill="#6b6b6b">output</text>
+                  <rect x="410" y="35" width="85" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-output" x="452" y="62" font-weight="600"></text>
+                  <text id="neuron-prediction" x="452" y="98" font-weight="600"></text>
+                </svg>
+                <p id="neuron-equation" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="battery" class="prediction__point">battery: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a battery level. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <h2><label for="weight">Weight</label></h2>
+                <div class="slider">
+                  <input type="range" id="weight" min="-5" max="40" step="0.01" />
+                  <output id="weight-value" for="weight"></output>
+                </div>
+
+                <h2 class="slider-title"><label for="bias">Bias</label></h2>
+                <div class="slider">
+                  <input type="range" id="bias" min="-25" max="5" step="0.01" />
+                  <output id="bias-value" for="bias"></output>
+                </div>
+                <p id="cutoff" class="hint"></p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <p class="after">
+          The weight grows, and the curve gets steeper. After about 100 steps the weight is past 10, the outputs run
+          from near 0 to near 1, and the cost has fallen below 0.12, from 0.44 with the bias alone. The cutoff drifts
+          toward 62%, near the middle of the gap between the 55% and 70% days, the safest place for it.
+        </p>
+
+        <p>
+          Now press Reset, drag the weight to −1, so the neuron thinks less battery is better, and press Learn. Within a
+          few steps learning pushes it back above 0, because the days say more battery is better.
+        </p>
+
+        <p>
+          Drag it to −3, though, and learning gets stuck. The bias falls until every output is close to 0, where the
+          sigmoid is almost flat, and a flat curve gives almost no gradient to follow.
+        </p>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../5/">Previous: Sigmoid</a>
+          <a href="../7/">Next: Squared error</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sigmoid · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 5 of 8</span>
+        <a href="../6/">Next: Weight</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Sigmoid</h1>
+
+        <p>
+          In lesson 4, learning stopped as soon as no day was on the wrong side, and where it stopped depended on where
+          it started. The step is the reason. It only says 1 or 0, so a day that only just made it counts the same as
+          a day that made it easily.
+        </p>
+
+        <h2 class="section-title">A softer activation</h2>
+
+        <p>
+          The <strong>sigmoid</strong> replaces the step. Instead of jumping from 0 to 1, it rises smoothly from near
+          0 to near 1, in a shape called an <em>S curve</em>. The closer the output is to 1, the surer the neuron is that the phone makes it. It still
+          predicts “made it” when the output is 0.5 or more.
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 520 170" font-size="13" text-anchor="middle" role="img" aria-label="The step jumps from 0 to 1 at a sum of 0. The sigmoid rises smoothly from near 0 to near 1, passing 0.5 at a sum of 0.">
+            <g fill="#6b6b6b">
+              <text x="130" y="16">step</text>
+              <text x="390" y="16">sigmoid</text>
+              <text x="130" y="162">sum</text>
+              <text x="390" y="162">sum</text>
+            </g>
+            <g stroke="#e3e3e3">
+              <line x1="30" y1="30" x2="230" y2="30" />
+              <line x1="290" y1="30" x2="490" y2="30" />
+              <line x1="290" y1="80" x2="490" y2="80" />
+            </g>
+            <g stroke="#9a9a9a">
+              <line x1="30" y1="130" x2="230" y2="130" />
+              <line x1="130" y1="30" x2="130" y2="134" />
+              <line x1="290" y1="130" x2="490" y2="130" />
+              <line x1="390" y1="30" x2="390" y2="134" />
+            </g>
+            <g fill="#6b6b6b" font-size="11" text-anchor="end">
+              <text x="26" y="34">1</text>
+              <text x="26" y="134">0</text>
+              <text x="286" y="34">1</text>
+              <text x="286" y="84">0.5</text>
+              <text x="286" y="134">0</text>
+            </g>
+            <g fill="#6b6b6b" font-size="11">
+              <text x="130" y="146">0</text>
+              <text x="390" y="146">0</text>
+            </g>
+            <path d="M30 130 H130 V30 H230" fill="none" stroke="#222" stroke-width="2" />
+            <path d="M290.0 129.8 L294.2 129.7 L298.3 129.6 L302.5 129.5 L306.7 129.3 L310.8 129.1 L315.0 128.9 L319.2 128.6 L323.3 128.2 L327.5 127.7 L331.7 127.1 L335.8 126.3 L340.0 125.3 L344.2 124.0 L348.3 122.4 L352.5 120.5 L356.7 118.1 L360.8 115.2 L365.0 111.8 L369.2 107.7 L373.3 103.1 L377.5 97.9 L381.7 92.2 L385.8 86.2 L390.0 80.0 L394.2 73.8 L398.3 67.8 L402.5 62.1 L406.7 56.9 L410.8 52.3 L415.0 48.2 L419.2 44.8 L423.3 41.9 L427.5 39.5 L431.7 37.6 L435.8 36.0 L440.0 34.7 L444.2 33.7 L448.3 32.9 L452.5 32.3 L456.7 31.8 L460.8 31.4 L465.0 31.1 L469.2 30.9 L473.3 30.7 L477.5 30.5 L481.7 30.4 L485.8 30.3 L490.0 30.2" fill="none" stroke="#222" stroke-width="2" />
+          </svg>
+          <figcaption>
+            The step only says yes or no. The sigmoid says how sure: 0.52 is a guess, 0.98 is nearly certain.
+          </figcaption>
+        </figure>
+
+        <h2 class="section-title">A cost that counts every day</h2>
+
+        <p>
+          Since the output can now be anything from 0 to 1, each day gets a <strong>target</strong>: <em>the output it
+          should have</em>. A day the phone made it has a target of 1. A day it died has a target of 0.
+        </p>
+
+        <div class="days">
+          <table id="days"></table>
+        </div>
+
+        <p>
+          A day’s loss is how far its output is from its target. A day that made it with an output of 0.6 has a loss
+          of 0.4. So even a right day has some loss unless the neuron is completely sure, and learning keeps pushing
+          each output toward its target.
+        </p>
+
+        <p>
+          Press Learn. Then drag the bias somewhere else and press Learn again.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <div class="toolbar__readouts">
+              <p id="accuracy" class="score" aria-live="polite"></p>
+              <p class="readout">Cost <span id="cost"></span></p>
+            </div>
+            <label class="field">
+              Learn rate
+              <input type="number" id="learn-rate" min="0" step="0.5" />
+            </label>
+            <div class="buttons">
+              <button id="learn" type="button" class="button--primary">Learn</button>
+              <button id="step" type="button">Step</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <div class="block">
+                <h2>The neuron’s output for each day</h2>
+                <canvas id="canvas" class="plot"></canvas>
+                <div class="plot__meta">
+                  <div class="legend">
+                    <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                    <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                    <span><span class="dash"></span>loss</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Inside the neuron</h2>
+                <svg class="neuron" viewBox="0 0 500 160" font-size="13" text-anchor="middle">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+                    </marker>
+                  </defs>
+
+                  <!-- Input -->
+                  <text x="40" y="26" fill="#6b6b6b">input</text>
+                  <rect x="5" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-input" x="40" y="62" font-weight="600"></text>
+                  <text id="neuron-percent" x="40" y="98" fill="#6b6b6b"></text>
+                  <line x1="75" y1="57" x2="150" y2="57" stroke="#444" marker-end="url(#arrow)" />
+
+                  <!-- The neuron adds the input and the bias -->
+                  <circle cx="190" cy="57" r="38" fill="white" stroke="#444" stroke-width="1.5" />
+                  <text x="190" y="48" fill="#6b6b6b">sum</text>
+                  <text id="neuron-sum" x="190" y="70" font-weight="600"></text>
+
+                  <!-- Bias -->
+                  <rect x="140" y="122" width="100" height="32" rx="3" fill="white" stroke="#9a9a9a" />
+                  <text id="neuron-bias" x="190" y="143"></text>
+                  <line x1="190" y1="122" x2="190" y2="97" stroke="#9a9a9a" marker-end="url(#arrow)" />
+
+                  <!-- Sigmoid activation: squashes the sum to between 0 and 1 -->
+                  <line x1="228" y1="57" x2="283" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="320" y="26" fill="#6b6b6b">sigmoid</text>
+                  <rect x="285" y="35" width="70" height="44" rx="3" fill="white" stroke="#444" />
+                  <path d="M297 69 C 316 69, 324 45, 343 45" fill="none" stroke="#222" stroke-width="2" />
+
+                  <!-- Output -->
+                  <line x1="355" y1="57" x2="408" y2="57" stroke="#444" marker-end="url(#arrow)" />
+                  <text x="452" y="26" fill="#6b6b6b">output</text>
+                  <rect x="410" y="35" width="85" height="44" rx="3" fill="white" stroke="#444" />
+                  <text id="neuron-output" x="452" y="62" font-weight="600"></text>
+                  <text id="neuron-prediction" x="452" y="98" font-weight="600"></text>
+                </svg>
+                <p id="neuron-equation" class="equation"></p>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <div class="block">
+                <h2>Prediction</h2>
+                <p id="battery" class="prediction__point">battery: --</p>
+                <div id="prediction" class="prediction">
+                  <span id="prediction-label" class="prediction__label"></span>
+                  <span id="prediction-output" class="prediction__value"></span>
+                </div>
+                <p class="hint">Hover over the plot to try a battery level. Click to pin it, and double-click to let it go.</p>
+              </div>
+
+              <div class="block">
+                <h2><label for="bias">Bias</label></h2>
+                <div class="slider">
+                  <input type="range" id="bias" min="-1.5" max="1" step="0.01" />
+                  <output id="bias-value" for="bias"></output>
+                </div>
+                <p id="cutoff" class="hint"></p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <p class="after">
+          Wherever the bias starts, learning now settles in the same place: a cutoff at 58%, between the 55% and 70%
+          days. Right days still pull on the bias, so it no longer stops at the first edge it reaches.
+        </p>
+
+        <p>
+          Why 58% and not the middle of the gap, 62.5%? Every day pulls on the bias, and a day pulls a little harder
+          the closer it sits to the cutoff. The made-it days are bunched together, from 70% to 100%, while the died
+          days are spread out, from 10% to 55%. So at the middle, the made-it days pull harder, and the cutoff slides
+          down until the two sides balance.
+        </p>
+
+        <p>
+          But look at the dotted lines. They are still long: every output sits between about 0.38 and 0.61, far from
+          its target, and the cost only fell from 0.440 to 0.435. No bias can do better. Raising the bias shortens the
+          blue lines but lengthens the red ones, because it only slides the curve sideways. To get every output
+          closer to its target, the curve needs to be steeper, and for that the neuron needs a weight.
+        </p>
+
+        <nav class="pager" aria-label="Previous and next lesson">
+          <a href="../4/">Previous: Learn</a>
+          <a href="../6/">Next: Weight</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

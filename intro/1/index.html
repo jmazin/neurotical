@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cutoff · Neurotical</title>
+    <link rel="stylesheet" href="../plain.css" />
+    <link rel="icon" type="image/png" href="../../images/circles.png" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body class="is-loading">
+    <header class="site">
+      <a class="site__home" href="../../">Neurotical</a>
+      <nav class="site__nav" aria-label="Lessons">
+        <span>Lesson 1 of 8</span>
+        <a href="../2/">Next: Bias</a>
+      </nav>
+    </header>
+
+    <main class="lesson">
+      <p class="loading">Loading…</p>
+
+      <article class="lesson__body">
+        <h1>Cutoff</h1>
+
+        <p>
+          These lessons build a neural network from scratch, one idea at a time. A neural network is made of many
+          small units called neurons. Each one takes in some numbers and makes a simple guess. Before any neurons,
+          we start with the guess itself.
+        </p>
+
+        <p>
+          Will the phone make it through the day? Here are 8 days, in order: the battery level when leaving the
+          house, and whether the phone lasted until bedtime.
+        </p>
+
+        <div class="days">
+          <table id="days"></table>
+        </div>
+
+        <p>
+          One way to guess is a <strong>cutoff</strong>: pick a battery level, and predict “made it” at that level or
+          more. Right now the cutoff is 0%, so every phone makes it. Drag the cutoff until all 8 days are right.
+        </p>
+
+        <section class="lab" aria-label="Try it">
+          <div class="toolbar">
+            <p id="score" class="score" aria-live="polite"></p>
+            <button id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__main">
+              <h2>The 8 days</h2>
+              <canvas id="canvas" class="plot plot--drag"></canvas>
+              <div class="plot__meta">
+                <div class="legend">
+                  <span><span class="dot" style="--color: var(--pass)"></span>made it</span>
+                  <span><span class="dot" style="--color: var(--fail)"></span>died</span>
+                </div>
+                <span>Press or drag on the plot to move the cutoff.</span>
+              </div>
+            </div>
+
+            <div class="lab__side">
+              <h2><label for="cutoff">Cutoff</label></h2>
+              <div class="slider">
+                <input type="range" id="cutoff" min="0" max="100" step="1" />
+                <output id="cutoff-value" for="cutoff"></output>
+              </div>
+              <p id="cutoff-meaning" class="hint"></p>
+            </div>
+          </div>
+        </section>
+
+        <p class="after">
+          Any cutoff from 56% to 70% gets every day right. This is how a single artificial neuron makes its call: it
+          does some arithmetic, then applies a cutoff to the result. In the next lesson, the cutoff gets a name,
+          <strong>activation</strong>, and a neuron is built around it.
+        </p>
+
+        <nav class="pager" aria-label="Next lesson">
+          <a href="../2/">Next: Bias</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>
